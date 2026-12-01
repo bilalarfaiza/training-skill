@@ -55,3 +55,33 @@ function lihatTugas() {
         console.log("Belum ada tugas.");
     }
 }
+
+function tandaiSelesai(id) {
+    const tugas = bacaTugas();
+    const item = tugas.find(item => item.id === id);
+
+    if (!item) {
+        console.log("Tugas tidak ditemukan!");
+        return;
+    }
+
+    item.selesai = true;
+    simpanTugas(tugas);
+
+    console.log("Tugas berhasil diselesaikan!");
+}
+
+function hapusTugas(id) {
+    let tugas = bacaTugas();
+
+    const jumlahAwal = tugas.length;
+    tugas = tugas.filter(item => item.id !== id);
+
+    if (tugas.length === jumlahAwal) {
+        console.log("Tugas tidak ditemukan!");
+        return;
+    }
+
+    simpanTugas(tugas);
+    console.log("Tugas berhasil dihapus!");
+}
