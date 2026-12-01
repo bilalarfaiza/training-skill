@@ -85,3 +85,60 @@ function hapusTugas(id) {
     simpanTugas(tugas);
     console.log("Tugas berhasil dihapus!");
 }
+
+
+function menu() {
+    console.log('\n===== TO-DO LIST =====');
+    console.log('1. Tambah tugas');
+    console.log('2. Lihat tugas');
+    console.log('3. Tandai tugas selesai');
+    console.log('4. Hapus tugas');
+    console.log('5. Keluar');
+
+    rl.question('Pilih menu: ', pilihan => {
+        switch (pilihan) {
+            case '1':
+                rl.question('Masukkan nama tugas: ', nama => {
+                    if (nama.trim() === '') {
+                        console.log('Nama tugas tidak boleh kosong!');
+                    } else {
+                        tambahTugas(nama.trim());
+                    }
+                    menu();
+                });
+                break;
+
+            case '2':
+                lihatTugas();
+                menu();
+                break;
+
+            case '3':
+                lihatTugas();
+                rl.question('Masukkan ID tugas: ', jawaban => {
+                    tandaiSelesai(Number(jawaban));
+                    menu();
+                });
+                break;
+
+            case '4':
+                lihatTugas();
+                rl.question('Masukkan ID tugas: ', jawaban => {
+                    hapusTugas(Number(jawaban));
+                    menu();
+                });
+                break;
+
+            case '5':
+                console.log('Program ditutup.');
+                rl.close();
+                break;
+
+            default:
+                console.log('Pilihan tidak valid!');
+                menu();
+        }
+    });
+}
+
+menu();
