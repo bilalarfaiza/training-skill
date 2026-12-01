@@ -73,17 +73,36 @@ async function main() {
             nyawa--;
         }
 
-        const selesai = kata
+              const selesai = kata
             .split('')
             .every(huruf => tebakan.includes(huruf));
 
         if (selesai) {
             console.log('Selamat! Kata berhasil ditebak:', kata);
+            skor += 50;
+
+            const lanjut = await tanya('Main lagi? (y/n): ');
+
+            if (lanjut.trim().toLowerCase() === 'y') {
+                kata = pilihKata();
+                tebakan = [];
+                nyawa = 6;
+                continue;
+            }
+
             break;
         }
+    } // Penutup while
+
+    if (nyawa === 0) {
+        console.log('Game Over!');
+        console.log('Kata yang benar:', kata);
     }
 
+    console.log('\n===== HASIL AKHIR =====');
+    console.log('Skor akhir:', skor);
+
     rl.close();
-}
+} // Penutup main
 
 main();
